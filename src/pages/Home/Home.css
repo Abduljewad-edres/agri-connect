@@ -63,13 +63,25 @@
   50%       { transform: translateY(-30px) scale(1.05); }
 }
 
-/* hero content */
+/* hero container & content */
+.hero-container {
+  position: relative;
+  z-index: 2;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 2.5rem;
+  width: 100%;
+  padding-top: 6rem;
+  padding-bottom: 5.5rem;
+}
 .hero-content {
   position: relative;
   z-index: 2;
   color: white;
-  max-width: 560px;
-  padding: 7.5rem 0 6.5rem;
+  max-width: 580px;
+  flex: 1;
+  text-align: left;
 }
 
 .hero-badge {
@@ -250,17 +262,13 @@
 
 /* ---- hero right circular orbital navbar ---- */
 .hero-visual {
-  position: absolute;
-  right: 0;
-  top: 0;
-  bottom: 0;
-  width: 48%;
+  position: relative;
   z-index: 3;
+  flex-shrink: 0;
   pointer-events: auto;
   display: flex;
   align-items: center;
   justify-content: center;
-  padding-top: 2rem;
 }
 .hero-visual-inner.orbital-wheel {
   position: relative;
@@ -826,7 +834,7 @@
   .hero-visual { display: none; }
 }
 @media (max-width: 768px) {
-  .hero-content { padding: 5rem 0 4rem; }
+  .hero-container { padding-top: 5rem; padding-bottom: 4rem; }
   .hero-section { min-height: auto; }
   .categories-grid { grid-template-columns: repeat(3, 1fr); }
   .stats-grid { grid-template-columns: repeat(2, 1fr); }

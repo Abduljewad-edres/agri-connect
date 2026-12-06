@@ -66,79 +66,80 @@ export default function Home() {
         <div className="hero-orb hero-orb-1" aria-hidden="true" />
         <div className="hero-orb hero-orb-2" aria-hidden="true" />
 
-        {/* circular orbital navbar — right side visual */}
-        <nav className="hero-visual orbital-nav" aria-label="Primary circular navigation">
-          <div className="hero-visual-inner orbital-wheel">
-            <div className="hero-circle-ring" aria-hidden="true" />
-            <div className="hero-circle-ring" aria-hidden="true" />
-            <div className="hero-circle-ring" aria-hidden="true" />
+        {/* main content + circular orbital navbar */}
+        <div className="container hero-container">
+          <div className="hero-content">
+            <span className="hero-badge">
+              <span className="hero-badge-dot" />
+              🌍 {settings.tagline || t('home_hero_sub')}
+            </span>
 
-            <div className="orbital-center-hub">
-              <div className="orbital-hub-logo" aria-hidden="true">🌱</div>
-              <div className="orbital-hub-title">AgriConnect</div>
-              <div className="orbital-hub-meta">4.9 ★ · 240+ Orders</div>
+            <h1>
+              {t('home_hero_title').split('\n').map((line, i) =>
+                i === 0
+                  ? <span key={i}><em>{line}</em><br /></span>
+                  : <span key={i}>{line}</span>
+              )}
+            </h1>
+
+            <p>{t('home_hero_sub')}</p>
+
+            <form className="hero-search" onSubmit={handleSearch}>
+              <Search size={20} className="hero-search-icon" />
+              <input
+                type="text"
+                placeholder={t('home_hero_search_placeholder')}
+                value={searchQ}
+                onChange={e => setSearchQ(e.target.value)}
+                aria-label="Search products"
+              />
+              <button type="submit" className="btn btn-primary">
+                {t('home_hero_search_btn')}
+              </button>
+            </form>
+
+            <div className="hero-actions">
+              <Link to="/products" className="btn-hero-primary">
+                {t('home_hero_browse')} <ArrowRight size={18} />
+              </Link>
+              <Link to="/farmers" className="btn-hero-ghost">
+                {t('home_hero_meet')}
+              </Link>
             </div>
-
-            {NAV_ITEMS.map(({ to, key, Icon }, index) => {
-              const angleRad = ((-90 + (index * 360) / NAV_ITEMS.length) * Math.PI) / 180;
-              const radiusPct = 42;
-              const x = 50 + Math.cos(angleRad) * radiusPct;
-              const y = 50 + Math.sin(angleRad) * radiusPct;
-              return (
-                <NavLink
-                  key={to}
-                  to={to}
-                  end={to === '/'}
-                  className={({ isActive }) => `orbital-nav-node${isActive ? ' active' : ''}`}
-                  style={{ left: `${x.toFixed(2)}%`, top: `${y.toFixed(2)}%` }}
-                >
-                  <Icon size={15} className="orbital-node-icon" />
-                  <span>{t(key)}</span>
-                </NavLink>
-              );
-            })}
           </div>
-        </nav>
 
-        {/* main content */}
-        <div className="container hero-content">
-          <span className="hero-badge">
-            <span className="hero-badge-dot" />
-            🌍 {settings.tagline || t('home_hero_sub')}
-          </span>
+          <nav className="hero-visual orbital-nav" aria-label="Primary circular navigation">
+            <div className="hero-visual-inner orbital-wheel">
+              <div className="hero-circle-ring" aria-hidden="true" />
+              <div className="hero-circle-ring" aria-hidden="true" />
+              <div className="hero-circle-ring" aria-hidden="true" />
 
-          <h1>
-            {t('home_hero_title').split('\n').map((line, i) =>
-              i === 0
-                ? <span key={i}><em>{line}</em><br /></span>
-                : <span key={i}>{line}</span>
-            )}
-          </h1>
+              <div className="orbital-center-hub">
+                <div className="orbital-hub-logo" aria-hidden="true">🌱</div>
+                <div className="orbital-hub-title">AgriConnect</div>
+                <div className="orbital-hub-meta">4.9 ★ · 240+ Orders</div>
+              </div>
 
-          <p>{t('home_hero_sub')}</p>
-
-          <form className="hero-search" onSubmit={handleSearch}>
-            <Search size={20} className="hero-search-icon" />
-            <input
-              type="text"
-              placeholder={t('home_hero_search_placeholder')}
-              value={searchQ}
-              onChange={e => setSearchQ(e.target.value)}
-              aria-label="Search products"
-            />
-            <button type="submit" className="btn btn-primary">
-              {t('home_hero_search_btn')}
-            </button>
-          </form>
-
-          <div className="hero-actions">
-            <Link to="/products" className="btn-hero-primary">
-              {t('home_hero_browse')} <ArrowRight size={18} />
-            </Link>
-            <Link to="/farmers" className="btn-hero-ghost">
-              {t('home_hero_meet')}
-            </Link>
-          </div>
+              {NAV_ITEMS.map(({ to, key, Icon }, index) => {
+                const angleRad = ((-90 + (index * 360) / NAV_ITEMS.length) * Math.PI) / 180;
+                const radiusPct = 42;
+                const x = 50 + Math.cos(angleRad) * radiusPct;
+                const y = 50 + Math.sin(angleRad) * radiusPct;
+                return (
+                  <NavLink
+                    key={to}
+                    to={to}
+                    end={to === '/'}
+                    className={({ isActive }) => `orbital-nav-node${isActive ? ' active' : ''}`}
+                    style={{ left: `${x.toFixed(2)}%`, top: `${y.toFixed(2)}%` }}
+                  >
+                    <Icon size={15} className="orbital-node-icon" />
+                    <span>{t(key)}</span>
+                  </NavLink>
+                );
+              })}
+            </div>
+          </nav>
         </div>
 
         {/* scroll hint */}
