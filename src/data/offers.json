@@ -1,0 +1,5 @@
+[
+  { "id": 1, "productId": 5, "discount": 10, "label": "Special Offer", "expires": "2026-09-30" },
+  { "id": 2, "productId": 8, "discount": 8, "label": "Seasonal Deal", "expires": "2026-08-31" },
+  { "id": 3, "productId": 2, "discount": 5, "label": "Flash Sale", "expires": "2026-08-15" }
+]

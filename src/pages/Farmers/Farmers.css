@@ -1,0 +1,25 @@
+.farmers-toolbar {
+  display: flex;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+  flex-wrap: wrap;
+}
+.search-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+.search-wrap .search-icon {
+  position: absolute;
+  left: 0.9rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.search-wrap input { padding-left: 2.6rem; }
+.farmers-toolbar select { width: 200px; }
+@media (max-width: 600px) {
+  .farmers-toolbar { flex-direction: column; }
+  .farmers-toolbar select { width: 100%; }
+}

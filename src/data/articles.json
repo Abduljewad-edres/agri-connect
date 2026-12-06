@@ -1,0 +1,74 @@
+[
+  {
+    "id": 1,
+    "title": "Modern Irrigation Techniques for Ethiopian Farmers",
+    "titleAm": "ለኢትዮጵያ አርሶ አደሮች ዘመናዊ የመስኖ ዘዴዎች",
+    "category": "irrigation",
+    "author": "Dr. Hailu Tesfaye",
+    "date": "2026-07-15",
+    "image": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80",
+    "excerpt": "Discover how drip irrigation and solar-powered pumps are transforming smallholder farming across Ethiopia.",
+    "content": "Modern irrigation is revolutionizing Ethiopian agriculture. Drip irrigation systems reduce water usage by up to 60% while increasing yields significantly. Solar-powered water pumps are making irrigation accessible to remote farms previously dependent entirely on rainfall...",
+    "tags": ["irrigation", "technology", "water"]
+  },
+  {
+    "id": 2,
+    "title": "Organic Fertilizers: Boosting Yield Naturally",
+    "titleAm": "ኦርጋኒክ ማዳበሪያዎች: በተፈጥሮ ምርት ማሳደግ",
+    "category": "fertilizer",
+    "author": "Ato Mulugeta Seyoum",
+    "date": "2026-06-28",
+    "image": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80",
+    "excerpt": "Learn how compost, vermicompost, and green manure can dramatically improve soil health and crop production.",
+    "content": "Organic fertilizers offer a sustainable path to higher crop yields. Compost made from kitchen and farm waste enriches soil microbiome, improves water retention, and provides slow-release nutrients...",
+    "tags": ["organic", "fertilizer", "soil-health"]
+  },
+  {
+    "id": 3,
+    "title": "Pest Management in Coffee Plantations",
+    "titleAm": "በቡና እርሻዎች ላይ የተባይ አስተዳደር",
+    "category": "pest-management",
+    "author": "Dr. Yeshi Wolde",
+    "date": "2026-06-10",
+    "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80",
+    "excerpt": "Integrated pest management strategies to protect your coffee crop from CBB and other common pests.",
+    "content": "Coffee Berry Borer (CBB) is one of the most damaging pests for Ethiopian coffee farmers. Integrated Pest Management (IPM) combines biological controls, trapping, and cultural practices to minimize damage...",
+    "tags": ["coffee", "pest", "IPM"]
+  },
+  {
+    "id": 4,
+    "title": "Greenhouse Farming: Year-Round Vegetable Production",
+    "titleAm": "ግሪን ሃውስ ልማት: ዓመቱን ሙሉ አትክልት ምርት",
+    "category": "greenhouse",
+    "author": "Ato Girma Bekele",
+    "date": "2026-05-20",
+    "image": "https://images.unsplash.com/photo-1416879595882-3373a0480b5b?w=600&q=80",
+    "excerpt": "How greenhouse technology enables Ethiopian farmers to produce vegetables regardless of season.",
+    "content": "Greenhouse farming is gaining momentum in Ethiopia, allowing farmers to produce tomatoes, peppers, cucumbers, and herbs throughout the year. Proper ventilation, temperature control, and hydroponic systems are key...",
+    "tags": ["greenhouse", "vegetables", "technology"]
+  },
+  {
+    "id": 5,
+    "title": "Organic Coffee Certification: A Guide for Ethiopian Farmers",
+    "titleAm": "ኦርጋኒክ ቡና ሰርተፊኬት: ለኢትዮጵያ አርሶ አደሮች መመሪያ",
+    "category": "organic",
+    "author": "Dr. Tigist Alemu",
+    "date": "2026-04-08",
+    "image": "https://images.unsplash.com/photo-1514432324607-a09d9b4aefdd?w=600&q=80",
+    "excerpt": "Step-by-step guide to obtaining organic certification for premium coffee pricing in international markets.",
+    "content": "Organic certification opens doors to premium markets and higher prices. The process involves documentation, inspection, and meeting specific standards for at least 3 years without synthetic inputs...",
+    "tags": ["organic", "certification", "export", "coffee"]
+  },
+  {
+    "id": 6,
+    "title": "Livestock Management Best Practices",
+    "titleAm": "የከብቶች አስተዳደር ምርጥ ዘዴዎች",
+    "category": "livestock",
+    "author": "Dr. Abebe Chala",
+    "date": "2026-03-15",
+    "image": "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=80",
+    "excerpt": "Improve health outcomes and productivity in your livestock through better nutrition, vaccination, and housing.",
+    "content": "Proper livestock management involves balanced nutrition, regular veterinary care, adequate shelter, and good record-keeping. Vaccinating against common diseases like FMD and anthrax is critical...",
+    "tags": ["livestock", "health", "nutrition"]
+  }
+]

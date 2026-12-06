@@ -1,0 +1,64 @@
+[
+  {
+    "id": "ORD-001",
+    "buyerId": 1,
+    "buyerName": "Kebede Alemu",
+    "items": [
+      { "productId": 4, "productName": "Sidama Coffee Beans", "quantity": 5, "price": 280 },
+      { "productId": 9, "productName": "Wild Forest Honey", "quantity": 2, "price": 180 }
+    ],
+    "total": 1760,
+    "status": "delivered",
+    "region": "Addis Ababa",
+    "address": "Bole Sub-city, Woreda 03",
+    "paymentMethod": "bank-transfer",
+    "date": "2026-07-01",
+    "note": ""
+  },
+  {
+    "id": "ORD-002",
+    "buyerId": 2,
+    "buyerName": "Sara Mohammed",
+    "items": [
+      { "productId": 1, "productName": "Premium Teff", "quantity": 10, "price": 45 },
+      { "productId": 11, "productName": "Berbere Spice Mix", "quantity": 3, "price": 95 }
+    ],
+    "total": 735,
+    "status": "processing",
+    "region": "Oromia",
+    "address": "Shashamane, Main Road",
+    "paymentMethod": "mobile-money",
+    "date": "2026-07-28",
+    "note": "Please pack well"
+  },
+  {
+    "id": "ORD-003",
+    "buyerId": 3,
+    "buyerName": "Tesfaye Bekele",
+    "items": [
+      { "productId": 14, "productName": "Homemade Butter (Nit'r Qibe)", "quantity": 2, "price": 220 }
+    ],
+    "total": 440,
+    "status": "pending",
+    "region": "Amhara",
+    "address": "Bahir Dar, Kebele 05",
+    "paymentMethod": "cash-on-delivery",
+    "date": "2026-08-03",
+    "note": ""
+  },
+  {
+    "id": "ORD-004",
+    "buyerId": 4,
+    "buyerName": "Almaz Kebede",
+    "items": [
+      { "productId": 5, "productName": "Yirgacheffe Coffee", "quantity": 3, "price": 320 }
+    ],
+    "total": 960,
+    "status": "shipped",
+    "region": "Addis Ababa",
+    "address": "Yeka Sub-city, Woreda 09",
+    "paymentMethod": "bank-transfer",
+    "date": "2026-08-01",
+    "note": "Call before delivery"
+  }
+]

@@ -1,0 +1,13 @@
+.notfound-page {
+  min-height: 80vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  text-align: center;
+  padding: 2rem;
+}
+.notfound-content { max-width: 500px; }
+.notfound-emoji { font-size: 5rem; margin-bottom: 1rem; }
+.notfound-content h1 { font-size: 6rem; font-weight: 900; color: var(--primary); line-height: 1; }
+.notfound-content h2 { font-size: 1.8rem; font-weight: 700; margin: 0.5rem 0 1rem; }
+.notfound-content p { color: var(--text-muted); font-size: 1.05rem; }

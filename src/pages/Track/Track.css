@@ -1,0 +1,100 @@
+.track-search-wrap h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.4rem; }
+.track-form {
+  display: flex;
+  gap: 0.75rem;
+  margin-top: 1rem;
+  flex-wrap: wrap;
+}
+.track-input-wrap {
+  position: relative;
+  flex: 1;
+  min-width: 220px;
+}
+.track-search-icon {
+  position: absolute;
+  left: 0.85rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  pointer-events: none;
+}
+.track-input-wrap input { padding-left: 2.5rem; width: 100%; }
+
+/* Status banner */
+.track-status-banner {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 1.1rem 1.4rem;
+  border-radius: var(--radius);
+  margin-bottom: 1rem;
+  border: 1.5px solid;
+}
+.track-status-green  { background: #d4edda; border-color: #28a745; color: #155724; }
+.track-status-orange { background: #fff3cd; border-color: #ffc107; color: #856404; }
+.track-status-blue   { background: #d1ecf1; border-color: #17a2b8; color: #0c5460; }
+.track-status-red    { background: #f8d7da; border-color: #dc3545; color: #721c24; }
+[data-theme="dark"] .track-status-green  { background: #1a3a22; border-color: #4caf50; color: #6ee08a; }
+[data-theme="dark"] .track-status-orange { background: #3a2e1a; border-color: #ffc107; color: #e0b96e; }
+[data-theme="dark"] .track-status-blue   { background: #1a2a3a; border-color: #17a2b8; color: #6eaae0; }
+[data-theme="dark"] .track-status-red    { background: #3a1a1a; border-color: #dc3545; color: #e06e6e; }
+
+/* Step progress */
+.track-steps {
+  display: flex;
+  align-items: flex-start;
+  justify-content: space-between;
+  padding: 1.5rem;
+  position: relative;
+  overflow-x: auto;
+}
+.track-step {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  flex: 1;
+  position: relative;
+  gap: 0.5rem;
+  z-index: 1;
+}
+.track-step-dot {
+  width: 38px; height: 38px;
+  border-radius: 50%;
+  background: var(--border);
+  color: var(--text-muted);
+  display: flex; align-items: center; justify-content: center;
+  font-weight: 700; font-size: 0.85rem;
+  transition: all 0.3s;
+  flex-shrink: 0;
+}
+.track-step.done .track-step-dot  { background: var(--primary); color: white; }
+.track-step.active .track-step-dot { background: var(--primary); color: white; box-shadow: 0 0 0 4px var(--primary-light); }
+.track-step-label { font-size: 0.78rem; font-weight: 600; text-align: center; color: var(--text-muted); }
+.track-step.done .track-step-label,
+.track-step.active .track-step-label { color: var(--primary); }
+.track-step-line {
+  position: absolute;
+  top: 19px;
+  left: 50%;
+  width: 100%;
+  height: 3px;
+  background: var(--border);
+  z-index: 0;
+}
+.track-step-line.done { background: var(--primary); }
+
+/* Detail grid */
+.track-detail-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 1rem;
+}
+.track-detail-grid > div span { display: block; margin-bottom: 0.2rem; }
+
+@media (max-width: 768px) {
+  .track-detail-grid { grid-template-columns: repeat(2, 1fr); }
+  .track-steps { gap: 0.5rem; }
+}
+@media (max-width: 480px) {
+  .track-detail-grid { grid-template-columns: 1fr; }
+}

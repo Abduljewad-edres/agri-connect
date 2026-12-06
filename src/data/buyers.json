@@ -1,0 +1,6 @@
+[
+  { "id": 1, "name": "Kebede Alemu", "email": "kebede@email.com", "phone": "+251911000001", "region": "Addis Ababa", "joinedDate": "2025-03-10", "totalOrders": 12 },
+  { "id": 2, "name": "Sara Mohammed", "email": "sara@email.com", "phone": "+251922000002", "region": "Oromia", "joinedDate": "2025-05-22", "totalOrders": 7 },
+  { "id": 3, "name": "Tesfaye Bekele", "email": "tesfaye@email.com", "phone": "+251933000003", "region": "Amhara", "joinedDate": "2025-07-14", "totalOrders": 4 },
+  { "id": 4, "name": "Almaz Kebede", "email": "almaz@email.com", "phone": "+251944000004", "region": "Addis Ababa", "joinedDate": "2026-01-08", "totalOrders": 9 }
+]

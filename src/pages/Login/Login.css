@@ -1,0 +1,44 @@
+.auth-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, var(--primary-light) 0%, var(--bg) 100%);
+  padding: 2rem 1rem;
+}
+.auth-card { width: 100%; max-width: 440px; padding: 2.5rem; }
+.auth-logo { font-size: 1.5rem; font-weight: 800; color: var(--primary); margin-bottom: 1rem; }
+.auth-card h2 { font-size: 1.6rem; font-weight: 800; }
+.auth-card > .text-muted { margin-top: 0.3rem; margin-bottom: 1.5rem; }
+.role-tabs {
+  display: flex;
+  gap: 0.5rem;
+  margin-bottom: 1.5rem;
+  background: var(--bg-sidebar);
+  padding: 0.3rem;
+  border-radius: var(--radius-sm);
+}
+.role-tab {
+  flex: 1;
+  padding: 0.5rem;
+  border-radius: 6px;
+  font-size: 0.82rem;
+  font-weight: 600;
+  color: var(--text-muted);
+  transition: all var(--transition);
+}
+.role-tab.active { background: var(--primary); color: white; }
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 2.8rem; }
+.pass-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+  background: none;
+  border: none;
+  cursor: pointer;
+}
+.auth-footer { text-align: center; margin-top: 1.5rem; font-size: 0.9rem; }
+.auth-footer a { color: var(--primary); font-weight: 600; }

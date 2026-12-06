@@ -1,0 +1,30 @@
+.farmer-card { text-align: center; }
+.farmer-card-img-wrap {
+  position: relative;
+  padding: 1.5rem 1.5rem 0;
+}
+.farmer-card-img-wrap img {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  border: 3px solid var(--primary);
+  margin: 0 auto;
+}
+.verified-badge {
+  position: absolute;
+  bottom: -6px; left: 50%;
+  transform: translateX(-50%);
+  background: var(--primary);
+  color: white;
+  font-size: 0.68rem;
+  font-weight: 700;
+  padding: 0.15rem 0.6rem;
+  border-radius: 20px;
+  display: flex; align-items: center; gap: 0.2rem;
+  white-space: nowrap;
+}
+.farmer-card-body { padding-top: 1.25rem; }
+.farmer-name { font-size: 1rem; font-weight: 700; }
+.farm-name { font-size: 0.82rem; color: var(--text-muted); margin: 0.2rem 0 0.6rem; }
+.farmer-meta { display: flex; justify-content: center; gap: 1rem; flex-wrap: wrap; }
+.farmer-exp { margin-top: 0.4rem; }

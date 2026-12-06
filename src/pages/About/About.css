@@ -1,0 +1,41 @@
+.mvv-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 1.5rem;
+}
+.mvv-card { text-align: center; }
+.mvv-icon { font-size: 2.5rem; display: block; margin-bottom: 0.75rem; }
+.mvv-card h3 { font-size: 1.1rem; font-weight: 700; margin-bottom: 0.5rem; }
+.mvv-card p { color: var(--text-muted); font-size: 0.92rem; line-height: 1.7; }
+
+.team-photo {
+  width: 90px; height: 90px;
+  border-radius: 50%;
+  object-fit: cover;
+  margin: 0 auto 0.75rem;
+  border: 3px solid var(--primary-light);
+}
+.team-card h4 { font-weight: 700; }
+
+.partners-section { margin-top: 2rem; }
+.partners-list {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.75rem;
+  justify-content: center;
+  margin-top: 1rem;
+}
+.partner-badge {
+  background: var(--primary-light);
+  color: var(--primary);
+  font-weight: 600;
+  font-size: 0.88rem;
+  padding: 0.5rem 1.2rem;
+  border-radius: 20px;
+}
+
+.faq-list { display: flex; flex-direction: column; gap: 1rem; }
+.faq-item h4 { font-weight: 700; font-size: 0.95rem; }
+
+@media (max-width: 900px) { .mvv-grid { grid-template-columns: 1fr; } }
+@media (max-width: 768px) { .about-intro { grid-template-columns: 1fr !important; } }

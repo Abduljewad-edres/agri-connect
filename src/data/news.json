@@ -1,0 +1,57 @@
+[
+  {
+    "id": 1,
+    "title": "Government Launches New Agricultural Subsidy Program",
+    "titleAm": "መንግስት አዲስ የግብርና ድጎማ ፕሮግራም ጀመረ",
+    "category": "government",
+    "date": "2026-07-30",
+    "image": "https://images.unsplash.com/photo-1574943320219-553eb213f72d?w=600&q=80",
+    "excerpt": "Ministry of Agriculture announces ETB 2 billion subsidy for smallholder farmers to access improved seeds and fertilizers.",
+    "content": "The Ethiopian Ministry of Agriculture has announced a landmark ETB 2 billion subsidy program targeting 3 million smallholder farmers. The program provides access to improved seeds, fertilizers, and agricultural inputs at subsidized prices...",
+    "source": "Ministry of Agriculture"
+  },
+  {
+    "id": 2,
+    "title": "Coffee Export Reaches Record High in 2025/2026",
+    "titleAm": "የቡና ወጪ ንግድ በ2025/2026 የወቅቱን ሪኮርድ ሰበረ",
+    "category": "market",
+    "date": "2026-07-22",
+    "image": "https://images.unsplash.com/photo-1447933601403-0c6688de566e?w=600&q=80",
+    "excerpt": "Ethiopia earns over $1.4 billion from coffee exports this fiscal year, representing a 23% increase from last year.",
+    "content": "Ethiopian coffee exports have reached a record high of $1.4 billion for the 2025/2026 fiscal year. Specialty coffee from Yirgacheffe, Sidama, and Guji zones commanded premium prices on international markets...",
+    "source": "Ethiopian Coffee and Tea Authority"
+  },
+  {
+    "id": 3,
+    "title": "New Technology Park for Agritech Startups Opens in Addis",
+    "titleAm": "ለአግሪቴክ ስታርታፖች አዲስ የቴክኖሎጂ ፓርክ በአዲስ አበባ ተከፈተ",
+    "category": "technology",
+    "date": "2026-07-10",
+    "image": "https://images.unsplash.com/photo-1542601906990-b4d3fb778b09?w=600&q=80",
+    "excerpt": "A new innovation hub dedicated to agricultural technology startups opens, offering incubation, mentorship, and funding.",
+    "content": "The Addis Ababa Agritech Innovation Hub has officially opened its doors to agricultural technology startups. The hub offers 50 startup slots, co-working space, lab facilities, and access to seed funding...",
+    "source": "Ethiopian Innovation Center"
+  },
+  {
+    "id": 4,
+    "title": "Wheat Prices Stabilize Following Good Harvest Season",
+    "titleAm": "ጥሩ የምርት ወቅት ተከትሎ የስንዴ ዋጋ ተረጋጋ",
+    "category": "market-prices",
+    "date": "2026-06-28",
+    "image": "https://images.unsplash.com/photo-1504382262930-1b8e6b47d9d8?w=600&q=80",
+    "excerpt": "Domestic wheat prices have dropped 15% following the successful 2025/2026 harvest season across major wheat-growing regions.",
+    "content": "Wheat prices in Ethiopia have stabilized and declined by approximately 15% following the successful 2025/2026 harvest season. Favorable rainfall in Arsi, Bale, and West Shewa zones contributed to bumper harvests...",
+    "source": "Ethiopian Grain Trade Enterprise"
+  },
+  {
+    "id": 5,
+    "title": "Success Story: Smallholder Farmers Triple Income with AgriConnect",
+    "titleAm": "የስኬት ታሪክ: ትናንሽ አርሶ አደሮች ገቢያቸውን በሶስት እጥፍ ጨምረዋል",
+    "category": "success",
+    "date": "2026-06-15",
+    "image": "https://images.unsplash.com/photo-1500595046743-cd271d694d30?w=600&q=80",
+    "excerpt": "Farmers in Oromia who joined the AgriConnect platform report tripling their income by connecting directly with buyers.",
+    "content": "A group of 50 smallholder farmers in Jimma Zone, Oromia, have reported tripling their annual income after joining the AgriConnect marketplace. By eliminating middlemen and connecting directly with buyers...",
+    "source": "AgriConnect Research Team"
+  }
+]

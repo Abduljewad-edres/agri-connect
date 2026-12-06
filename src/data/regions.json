@@ -1,0 +1,14 @@
+[
+  { "id": 1, "name": "Addis Ababa", "nameAm": "አዲስ አበባ" },
+  { "id": 2, "name": "Oromia", "nameAm": "ኦሮሚያ" },
+  { "id": 3, "name": "Amhara", "nameAm": "አማራ" },
+  { "id": 4, "name": "Tigray", "nameAm": "ትግራይ" },
+  { "id": 5, "name": "SNNPR", "nameAm": "ደቡብ ብሄር ብሄረሰቦች" },
+  { "id": 6, "name": "Sidama", "nameAm": "ሲዳማ" },
+  { "id": 7, "name": "Afar", "nameAm": "አፋር" },
+  { "id": 8, "name": "Benishangul-Gumuz", "nameAm": "ቤኒሻንጉል-ጉሙዝ" },
+  { "id": 9, "name": "Gambela", "nameAm": "ጋምቤላ" },
+  { "id": 10, "name": "Harari", "nameAm": "ሐረሪ" },
+  { "id": 11, "name": "Dire Dawa", "nameAm": "ድሬ ዳዋ" },
+  { "id": 12, "name": "Somali", "nameAm": "ሶማሊ" }
+]

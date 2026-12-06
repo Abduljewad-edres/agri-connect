@@ -1,0 +1,46 @@
+.admin-login-page {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background: linear-gradient(135deg, #0d1f0d 0%, #1a3a1a 100%);
+  padding: 2rem 1rem;
+}
+.admin-login-card {
+  width: 100%;
+  max-width: 400px;
+  padding: 2.5rem;
+  text-align: center;
+}
+.admin-login-icon {
+  width: 72px;
+  height: 72px;
+  background: var(--primary-light);
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  margin: 0 auto 1.25rem;
+}
+.admin-login-card h2 { font-size: 1.6rem; font-weight: 800; }
+.admin-login-card > .text-muted { margin-bottom: 0.5rem; }
+.admin-login-card form { text-align: left; }
+.admin-error {
+  color: var(--accent);
+  font-size: 0.88rem;
+  font-weight: 600;
+  padding: 0.5rem 0.75rem;
+  background: #fdecea;
+  border-radius: var(--radius-sm);
+  margin-bottom: 0.75rem;
+}
+[data-theme="dark"] .admin-error { background: #3a1a1a; }
+.pass-wrap { position: relative; }
+.pass-wrap input { padding-right: 2.8rem; }
+.pass-toggle {
+  position: absolute;
+  right: 0.75rem;
+  top: 50%;
+  transform: translateY(-50%);
+  color: var(--text-muted);
+}

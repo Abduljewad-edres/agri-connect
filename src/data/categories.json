@@ -1,0 +1,12 @@
+[
+  { "id": 1, "name": "Cereals", "nameAm": "እህሎች", "nameOr": "Mukaataa", "icon": "🌾", "slug": "cereals", "productCount": 24 },
+  { "id": 2, "name": "Fruits", "nameAm": "ፍራፍሬ", "nameOr": "Fuduraa", "icon": "🍎", "slug": "fruits", "productCount": 31 },
+  { "id": 3, "name": "Vegetables", "nameAm": "አትክልት", "nameOr": "Kuduraa", "icon": "🥦", "slug": "vegetables", "productCount": 28 },
+  { "id": 4, "name": "Coffee", "nameAm": "ቡና", "nameOr": "Bunaa", "icon": "☕", "slug": "coffee", "productCount": 15 },
+  { "id": 5, "name": "Oil Seeds", "nameAm": "የዘይት እህሎች", "nameOr": "Sanyii Zeyitii", "icon": "🌻", "slug": "oil-seeds", "productCount": 12 },
+  { "id": 6, "name": "Spices", "nameAm": "ቅመማ ቅመም", "nameOr": "Qammicha", "icon": "🌶️", "slug": "spices", "productCount": 19 },
+  { "id": 7, "name": "Livestock", "nameAm": "የቤት እንስሳት", "nameOr": "Loonis", "icon": "🐄", "slug": "livestock", "productCount": 9 },
+  { "id": 8, "name": "Dairy", "nameAm": "የወተት ውጤቶች", "nameOr": "Aannanii", "icon": "🥛", "slug": "dairy", "productCount": 11 },
+  { "id": 9, "name": "Poultry", "nameAm": "የዶሮ ምርቶች", "nameOr": "Lukkuu", "icon": "🐓", "slug": "poultry", "productCount": 8 },
+  { "id": 10, "name": "Honey", "nameAm": "ማር", "nameOr": "Damma", "icon": "🍯", "slug": "honey", "productCount": 7 }
+]

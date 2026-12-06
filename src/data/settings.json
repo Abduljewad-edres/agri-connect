@@ -1,0 +1,21 @@
+{
+  "siteName": "AgriConnect",
+  "tagline": "Smart Agriculture Marketplace",
+  "email": "info@agriconnect.et",
+  "phone": "+251 11 234 5678",
+  "address": "Bole Road, Addis Ababa, Ethiopia",
+  "socialMedia": {
+    "facebook": "https://facebook.com/agriconnect",
+    "twitter": "https://twitter.com/agriconnect",
+    "telegram": "https://t.me/agriconnect",
+    "youtube": "https://youtube.com/agriconnect"
+  },
+  "theme": "light",
+  "language": "en",
+  "stats": {
+    "farmers": 1200,
+    "buyers": 8500,
+    "products": 3400,
+    "regions": 12
+  }
+}
