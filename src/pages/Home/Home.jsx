@@ -1,11 +1,12 @@
 import { useState } from 'react';
-import { Link, useNavigate } from 'react-router-dom';
+import { Link, NavLink, useNavigate } from 'react-router-dom';
 import {
   Search, ArrowRight, Users, ShoppingBag, Award, Leaf,
-  ChevronDown, Star, Shield, Truck, CheckCircle, Zap
+  Star, Shield, Truck, CheckCircle, Zap
 } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 import { useT } from '../../i18n/useT';
+import { NAV_ITEMS } from '../../components/Navbar/navItems';
 import reviews from '../../data/reviews.json';
 import ProductCard from '../../components/ProductCard/ProductCard';
 import FarmerCard from '../../components/FarmerCard/FarmerCard';
@@ -65,35 +66,39 @@ export default function Home() {
         <div className="hero-orb hero-orb-1" aria-hidden="true" />
         <div className="hero-orb hero-orb-2" aria-hidden="true" />
 
-        {/* floating info cards — right side visual */}
-        <div className="hero-visual" aria-hidden="true">
-          <div className="hero-visual-inner">
-            <div className="hero-circle-ring" />
-            <div className="hero-circle-ring" />
-            <div className="hero-circle-ring" />
-            <div className="hero-float-card">
-              <div className="float-icon">🌿</div>
-              <div>
-                <div style={{ fontSize: '0.72rem', opacity: 0.7 }}>Today's harvest</div>
-                <div>Fresh Vegetables</div>
-              </div>
+        {/* circular orbital navbar — right side visual */}
+        <nav className="hero-visual orbital-nav" aria-label="Primary circular navigation">
+          <div className="hero-visual-inner orbital-wheel">
+            <div className="hero-circle-ring" aria-hidden="true" />
+            <div className="hero-circle-ring" aria-hidden="true" />
+            <div className="hero-circle-ring" aria-hidden="true" />
+
+            <div className="orbital-center-hub">
+              <div className="orbital-hub-logo" aria-hidden="true">🌱</div>
+              <div className="orbital-hub-title">AgriConnect</div>
+              <div className="orbital-hub-meta">4.9 ★ · 240+ Orders</div>
             </div>
-            <div className="hero-float-card">
-              <div className="float-icon">⭐</div>
-              <div>
-                <div style={{ fontSize: '0.72rem', opacity: 0.7 }}>Customer rating</div>
-                <div>4.9 / 5.0</div>
-              </div>
-            </div>
-            <div className="hero-float-card">
-              <div className="float-icon">📦</div>
-              <div>
-                <div style={{ fontSize: '0.72rem', opacity: 0.7 }}>Orders today</div>
-                <div>240+ shipped</div>
-              </div>
-            </div>
+
+            {NAV_ITEMS.map(({ to, key, Icon }, index) => {
+              const angleRad = ((-90 + (index * 360) / NAV_ITEMS.length) * Math.PI) / 180;
+              const radiusPct = 42;
+              const x = 50 + Math.cos(angleRad) * radiusPct;
+              const y = 50 + Math.sin(angleRad) * radiusPct;
+              return (
+                <NavLink
+                  key={to}
+                  to={to}
+                  end={to === '/'}
+                  className={({ isActive }) => `orbital-nav-node${isActive ? ' active' : ''}`}
+                  style={{ left: `${x.toFixed(2)}%`, top: `${y.toFixed(2)}%` }}
+                >
+                  <Icon size={15} className="orbital-node-icon" />
+                  <span>{t(key)}</span>
+                </NavLink>
+              );
+            })}
           </div>
-        </div>
+        </nav>
 
         {/* main content */}
         <div className="container hero-content">
