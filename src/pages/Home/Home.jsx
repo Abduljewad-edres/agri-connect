@@ -20,8 +20,9 @@ export default function Home() {
   const navigate = useNavigate();
 
   const approvedFarmers = farmers.filter(f => f.status !== 'pending');
-  const featured   = products.filter(p => p.featured).slice(0, 8);
-  const seasonal   = products.filter(p => p.seasonal).slice(0, 4);
+  const sortedProducts = [...products].sort((a, b) => Number(b.id) - Number(a.id));
+  const featured   = sortedProducts.filter(p => p.featured).slice(0, 8);
+  const seasonal   = sortedProducts.filter(p => p.seasonal).slice(0, 4);
   const topFarmers = approvedFarmers.slice(0, 3);
   const topReviews = reviews.slice(0, 3);
 

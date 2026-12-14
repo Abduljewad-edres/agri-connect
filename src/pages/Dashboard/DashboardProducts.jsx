@@ -2,12 +2,42 @@ import { useState } from 'react';
 import { Plus, Pencil, Trash2, Search } from 'lucide-react';
 import { useApp } from '../../context/AppContext';
 
+const DEFAULT_IMG = 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&q=80';
+
+const INITIAL_FORM = {
+  name: '',
+  category: '',
+  price: '',
+  unit: 'kg',
+  quantity: '',
+  region: '',
+  farmerName: '',
+  description: '',
+  inStock: true,
+  image: '',
+  placement: 'regular',
+};
+
+function getPlacement(product) {
+  if (product.featured && product.seasonal) return 'both';
+  if (product.featured) return 'featured';
+  if (product.seasonal) return 'seasonal';
+  return 'regular';
+}
+
+function getPlacementFlags(placement) {
+  return {
+    featured: placement === 'featured' || placement === 'both',
+    seasonal: placement === 'seasonal' || placement === 'both',
+  };
+}
+
 export default function DashboardProducts() {
   const { products, setProducts, categories } = useApp();
   const [search, setSearch] = useState('');
   const [editing, setEditing] = useState(null);
   const [showForm, setShowForm] = useState(false);
-  const [form, setForm] = useState({ name: '', category: '', price: '', unit: 'kg', quantity: '', region: '', farmerName: '', description: '', inStock: true });
+  const [form, setForm] = useState(INITIAL_FORM);
 
   const [imagePreview, setImagePreview] = useState('');
 
@@ -18,14 +48,15 @@ export default function DashboardProducts() {
 
   const openAdd = () => {
     setEditing(null);
-    setForm({ name: '', category: '', price: '', unit: 'kg', quantity: '', region: '', farmerName: '', description: '', inStock: true, image: '' });
+    setForm(INITIAL_FORM);
     setImagePreview('');
     setShowForm(true);
   };
   const openEdit = (p) => {
+    const coverImage = p.image || (p.images && p.images[0]) || '';
     setEditing(p.id);
-    setForm({ ...p });
-    setImagePreview(p.image || '');
+    setForm({ ...INITIAL_FORM, ...p, image: coverImage, placement: getPlacement(p) });
+    setImagePreview(coverImage);
     setShowForm(true);
   };
   const handleDelete = (id) => {
@@ -33,11 +64,40 @@ export default function DashboardProducts() {
   };
   const handleSave = (e) => {
     e.preventDefault();
+    const { placement, ...productFields } = form;
+    const placementFlags = getPlacementFlags(placement);
     if (editing) {
-      setProducts(prev => prev.map(p => p.id === editing ? { ...p, ...form, price: Number(form.price), quantity: Number(form.quantity) } : p));
+      setProducts(prev => prev.map(p => {
+        if (p.id !== editing) return p;
+        const finalImage = productFields.image?.trim() || p.image || DEFAULT_IMG;
+        const existingImages = Array.isArray(p.images) ? p.images.filter(Boolean) : [];
+        const updatedImages = finalImage !== p.image || existingImages.length === 0
+          ? [finalImage, ...existingImages.filter(img => img !== p.image && img !== finalImage)]
+          : existingImages;
+        return {
+          ...p,
+          ...productFields,
+          ...placementFlags,
+          price: Number(productFields.price),
+          quantity: Number(productFields.quantity),
+          image: finalImage,
+          images: updatedImages,
+        };
+      }));
     } else {
-      const DEFAULT_IMG = 'https://images.unsplash.com/photo-1574323347407-f5e1ad6d020b?w=400&q=80';
-      setProducts(prev => [...prev, { ...form, id: Date.now(), price: Number(form.price), quantity: Number(form.quantity), rating: 0, reviewCount: 0, featured: false, seasonal: false, discount: 0, image: form.image || DEFAULT_IMG, images: [] }]);
+      const finalImage = productFields.image?.trim() || DEFAULT_IMG;
+      setProducts(prev => [...prev, {
+        ...productFields,
+        ...placementFlags,
+        id: Date.now(),
+        price: Number(productFields.price),
+        quantity: Number(productFields.quantity),
+        rating: 0,
+        reviewCount: 0,
+        discount: 0,
+        image: finalImage,
+        images: [finalImage],
+      }]);
     }
     setShowForm(false);
   };
@@ -81,7 +141,18 @@ export default function DashboardProducts() {
                 <div className="form-group"><label>Quantity *</label><input type="number" required value={form.quantity} onChange={set('quantity')} /></div>
                 <div className="form-group"><label>Region *</label><input required value={form.region} onChange={set('region')} /></div>
               </div>
-              <div className="form-group"><label>Farmer Name</label><input value={form.farmerName} onChange={set('farmerName')} /></div>
+              <div className="form-row">
+                <div className="form-group"><label>Farmer Name</label><input value={form.farmerName} onChange={set('farmerName')} /></div>
+                <div className="form-group">
+                  <label>Display Section</label>
+                  <select value={form.placement} onChange={set('placement')}>
+                    <option value="regular">Regular Product Only</option>
+                    <option value="featured">Featured Products</option>
+                    <option value="seasonal">Seasonal Products</option>
+                    <option value="both">Both Featured &amp; Seasonal</option>
+                  </select>
+                </div>
+              </div>
               <div className="form-group"><label>Description</label><textarea rows={3} value={form.description} onChange={set('description')} /></div>
               <div className="form-group">
                 <label>Product Image URL</label>
@@ -115,7 +186,15 @@ export default function DashboardProducts() {
             {filtered.map(p => (
               <tr key={p.id}>
                 <td><img src={p.image} alt={p.name} style={{ width: 42, height: 42, borderRadius: 6, objectFit: 'cover' }} /></td>
-                <td className="font-bold" style={{ fontSize: '0.88rem' }}>{p.name}</td>
+                <td className="font-bold" style={{ fontSize: '0.88rem' }}>
+                  <div>{p.name}</div>
+                  {(p.featured || p.seasonal) && (
+                    <div className="flex gap-1" style={{ marginTop: '0.25rem' }}>
+                      {p.featured && <span className="badge badge-green" style={{ fontSize: '0.68rem' }}>Featured</span>}
+                      {p.seasonal && <span className="badge badge-orange" style={{ fontSize: '0.68rem' }}>Seasonal</span>}
+                    </div>
+                  )}
+                </td>
                 <td><span className="badge badge-green">{p.category}</span></td>
                 <td className="text-primary">ETB {p.price}</td>
                 <td><span className={`badge badge-${p.inStock ? 'green' : 'red'}`}>{p.inStock ? 'In Stock' : 'Out'}</span></td>

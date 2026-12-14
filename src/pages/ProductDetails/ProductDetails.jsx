@@ -10,7 +10,7 @@ import './ProductDetails.css';
 export default function ProductDetails() {
   const { id } = useParams();
   const { products, farmers, addToCart, toggleWishlist, isWishlisted } = useApp();
-  const product = products.find(p => p.id === Number(id));
+  const product = products.find(p => String(p.id) === String(id));
   const [qty, setQty] = useState(1);
   const [activeImg, setActiveImg] = useState(0);
 
@@ -23,6 +23,12 @@ export default function ProductDetails() {
       </div>
     );
   }
+
+  const galleryImages = Array.isArray(product.images) && product.images.length > 0
+    ? product.images.filter(Boolean)
+    : (product.image ? [product.image] : []);
+  const safeActiveImg = activeImg < galleryImages.length ? activeImg : 0;
+  const mainImage = galleryImages[safeActiveImg] || product.image || '';
 
   const farmer = farmers.find(f => f.id === product.farmerId);
   const productReviews = reviews.filter(r => r.productId === product.id);
@@ -46,13 +52,17 @@ export default function ProductDetails() {
           {/* Images */}
           <div className="product-images">
             <div className="main-image">
-              <img src={(product.images || [product.image])[activeImg]} alt={product.name} />
+              {mainImage ? (
+                <img src={mainImage} alt={product.name} />
+              ) : (
+                <div className="empty-state" style={{ padding: '3rem' }}>🌾</div>
+              )}
               {product.discount > 0 && <span className="discount-badge">-{product.discount}%</span>}
             </div>
-            {product.images && product.images.length > 1 && (
+            {galleryImages.length > 1 && (
               <div className="image-thumbs">
-                {product.images.map((img, i) => (
-                  <button key={i} className={`thumb${activeImg === i ? ' active' : ''}`} onClick={() => setActiveImg(i)}>
+                {galleryImages.map((img, i) => (
+                  <button key={i} className={`thumb${safeActiveImg === i ? ' active' : ''}`} onClick={() => setActiveImg(i)}>
                     <img src={img} alt={`${product.name} ${i + 1}`} />
                   </button>
                 ))}
@@ -83,7 +93,7 @@ export default function ProductDetails() {
             <div className="product-meta-grid">
               <div className="meta-item"><User size={14} /><span>Farmer: <strong>{product.farmerName}</strong></span></div>
               <div className="meta-item"><MapPin size={14} /><span>Region: <strong>{product.region}</strong></span></div>
-              <div className="meta-item"><Calendar size={14} /><span>Harvested: <strong>{product.harvestDate}</strong></span></div>
+              {product.harvestDate && <div className="meta-item"><Calendar size={14} /><span>Harvested: <strong>{product.harvestDate}</strong></span></div>}
               {product.expiryDate && <div className="meta-item"><Calendar size={14} /><span>Expires: <strong>{product.expiryDate}</strong></span></div>}
             </div>
 
