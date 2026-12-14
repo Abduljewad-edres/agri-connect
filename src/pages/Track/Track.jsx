@@ -14,18 +14,19 @@ const STATUS_INFO = {
 };
 
 export default function Track() {
-  const { orders } = useApp();
-  const [input, setInput]   = useState('');
-  const [order, setOrder]   = useState(null);
-  const [notFound, setNotFound] = useState(false);
+  const { orders, dbReady } = useApp();
+  const [input, setInput] = useState('');
+  const [trackedCode, setTrackedCode] = useState('');
 
   const handleSearch = (e) => {
     e.preventDefault();
-    const q = input.trim().toUpperCase();
-    const found = orders.find(o => o.trackingNumber === q);
-    if (found) { setOrder(found); setNotFound(false); }
-    else        { setOrder(null); setNotFound(true); }
+    setTrackedCode(input.trim().toUpperCase());
   };
+
+  const order = trackedCode
+    ? orders.find(o => String(o.trackingNumber || '').trim().toUpperCase() === trackedCode) || null
+    : null;
+  const notFound = dbReady && Boolean(trackedCode) && !order;
 
   const stepIndex    = order ? STATUS_STEPS.indexOf(order.status) : -1;
   const statusInfo   = order ? STATUS_INFO[order.status] || STATUS_INFO.pending : null;
@@ -63,7 +64,7 @@ export default function Track() {
           <div className="empty-state mt-3">
             <div className="icon">📦</div>
             <h3>Order not found</h3>
-            <p>No order matches tracking number <strong>{input.toUpperCase()}</strong>. Please check and try again.</p>
+            <p>No order matches tracking number <strong>{trackedCode}</strong>. Please check and try again.</p>
           </div>
         )}
 

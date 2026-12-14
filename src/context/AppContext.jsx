@@ -63,7 +63,9 @@ export function AppProvider({ children }) {
 
   // Seed then subscribe
   useEffect(() => {
-    seedAll().then(() => setDbReady(true));
+    seedAll()
+      .catch(err => console.error('Firestore seed error:', err))
+      .finally(() => setDbReady(true));
   }, []);
 
   useEffect(() => {
@@ -219,24 +221,33 @@ export function AppProvider({ children }) {
 
   // ── Firestore-synced setters ──────────────────────────────────
   function makeFirestoreSetter(collectionName, localSetter) {
+    const getKey = (item) => String(item.id ?? item._docId);
+    const getDocId = (item) => String(item._docId || item.id);
+    const handleWriteError = (err) => {
+      console.error(`Firestore sync error (${collectionName}):`, err);
+      showNotification('Failed to save changes to database', 'error');
+    };
+
     return (updaterOrArray) => {
       localSetter(prev => {
         const next = typeof updaterOrArray === 'function' ? updaterOrArray(prev) : updaterOrArray;
-        const prevIds = new Set(prev.map(i => String(i.id)));
-        const nextIds = new Set(next.map(i => String(i.id)));
+        const prevByKey = new Map(prev.map(i => [getKey(i), i]));
+        const nextKeys = new Set(next.map(getKey));
         for (const item of next) {
+          const key = getKey(item);
           const clean = Object.fromEntries(Object.entries(item).filter(([k]) => k !== '_docId'));
-          if (!prevIds.has(String(item.id))) {
-            addItem(collectionName, clean).catch(console.error);
-          } else {
-            const prevItem = prev.find(p => String(p.id) === String(item.id));
-            if (JSON.stringify(prevItem) !== JSON.stringify(item)) {
-              updateItem(collectionName, clean).catch(console.error);
-            }
+          const prevItem = prevByKey.get(key);
+          if (!prevItem) {
+            addItem(collectionName, clean).catch(handleWriteError);
+          } else if (JSON.stringify(prevItem) !== JSON.stringify(item)) {
+            const docId = getDocId(prevItem) || getDocId(item);
+            updateItem(collectionName, clean, docId).catch(handleWriteError);
           }
         }
-        for (const id of prevIds) {
-          if (!nextIds.has(id)) deleteItem(collectionName, id).catch(console.error);
+        for (const [key, prevItem] of prevByKey.entries()) {
+          if (!nextKeys.has(key)) {
+            deleteItem(collectionName, key, getDocId(prevItem)).catch(handleWriteError);
+          }
         }
         return next;
       });

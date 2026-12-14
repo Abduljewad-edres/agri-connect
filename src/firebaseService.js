@@ -1,6 +1,6 @@
 import {
-  collection, getDocs, doc, getDoc, setDoc, addDoc,
-  updateDoc, deleteDoc, onSnapshot, query, orderBy
+  collection, getDocs, doc, getDoc, setDoc,
+  deleteDoc, onSnapshot, query, orderBy
 } from 'firebase/firestore';
 import { db } from './firebase';
 
@@ -15,29 +15,42 @@ export function subscribeCollection(name, callback, orderField = null) {
   const q = orderField
     ? query(collection(db, name), orderBy(orderField, 'desc'))
     : collection(db, name);
-  return onSnapshot(q, snap => {
-    callback(snap.docs.map(d => ({ ...d.data(), _docId: d.id })));
-  });
+  return onSnapshot(
+    q,
+    snap => {
+      callback(snap.docs.map(d => ({ ...d.data(), _docId: d.id })));
+    },
+    err => {
+      console.error(`Firestore subscribe error (${name}):`, err);
+    }
+  );
 }
 
 export async function addItem(collectionName, item) {
-  const docRef = doc(db, collectionName, String(item.id));
-  await setDoc(docRef, item);
-  return item;
+  const docId = String(item._docId || item.id);
+  const clean = Object.fromEntries(Object.entries(item).filter(([k]) => k !== '_docId'));
+  const docRef = doc(db, collectionName, docId);
+  await setDoc(docRef, clean);
+  return { ...clean, _docId: docId };
 }
 
-export async function updateItem(collectionName, item) {
-  const docRef = doc(db, collectionName, String(item.id));
-  await updateDoc(docRef, item);
+export async function updateItem(collectionName, item, docId = null) {
+  const targetId = String(docId || item._docId || item.id);
+  const clean = Object.fromEntries(Object.entries(item).filter(([k]) => k !== '_docId'));
+  const docRef = doc(db, collectionName, targetId);
+  await setDoc(docRef, clean, { merge: true });
 }
 
-export async function deleteItem(collectionName, id) {
-  await deleteDoc(doc(db, collectionName, String(id)));
+export async function deleteItem(collectionName, id, docId = null) {
+  const targetId = String(docId || id);
+  await deleteDoc(doc(db, collectionName, targetId));
 }
 
 export async function addOrder(order) {
-  const docRef = await addDoc(collection(db, 'orders'), order);
-  return { ...order, _docId: docRef.id };
+  const docId = String(order.id);
+  const docRef = doc(db, 'orders', docId);
+  await setDoc(docRef, order);
+  return { ...order, _docId: docId };
 }
 
 // ── Settings (single document) ───────────────────────────────────
